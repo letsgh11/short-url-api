@@ -1,5 +1,6 @@
 import "./style.css";
 import { ApiError, absoluteShortUrl, createLink, getStats } from "./api";
+import { formatClicks } from "./format";
 import { type StoredLink, addToHistory, loadHistory, saveHistory } from "./storage";
 
 function $<T extends HTMLElement>(id: string): T {
@@ -87,7 +88,7 @@ function renderHistory(): void {
 
       const clicks = document.createElement("span");
       clicks.className = "clicks";
-      clicks.textContent = `${item.clicks} ${item.clicks === 1 ? "klik" : "kliki"}`;
+      clicks.textContent = formatClicks(item.clicks);
 
       li.append(main, clicks, copyButton(item.shortUrl));
       return li;
